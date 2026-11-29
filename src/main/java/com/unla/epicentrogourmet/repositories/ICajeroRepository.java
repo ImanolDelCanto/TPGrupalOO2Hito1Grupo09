@@ -1,5 +1,8 @@
 package com.unla.epicentrogourmet.repositories;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,4 +16,8 @@ public interface ICajeroRepository extends JpaRepository<Cajero, Long> {
 
 	public abstract Page<Cajero> findByUnidadIdUnidadAndUsuarioActivoTrueAndApellidoContainingIgnoreCaseOrderByApellidoAsc(
 			Long idUnidad, String apellido, Pageable pageable);
+
+	// La busqueda de la API REST, pero solo cajeros (ver IPersonalRepository)
+	public abstract List<Cajero> findByUnidadIdUnidadAndUsuarioActivoTrueAndFechaIngresoLessThanEqualOrderByApellidoAsc(
+			Long idUnidad, LocalDate fechaLimite);
 }

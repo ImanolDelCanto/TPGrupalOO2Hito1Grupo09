@@ -1,5 +1,6 @@
 package com.unla.epicentrogourmet.repositories;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,6 +31,12 @@ public interface IPersonalRepository extends JpaRepository<Personal, Long> {
 	// La misma busqueda pero de a una pagina. Es un metodo NUEVO, no un cambio.
 	public abstract Page<Personal> findByUnidadIdUnidadAndUsuarioActivoTrueAndApellidoContainingIgnoreCaseOrderByApellidoAsc(
 			Long idUnidad, String apellido, Pageable pageable);
+
+	// La busqueda de la API REST: el staff activo de una unidad que ingreso,
+	// como tarde, en fechaLimite. "Antiguedad minima N" es "ingreso antes de
+	// hoy menos N anios", asi que el filtro lo hace la base.
+	public abstract List<Personal> findByUnidadIdUnidadAndUsuarioActivoTrueAndFechaIngresoLessThanEqualOrderByApellidoAsc(
+			Long idUnidad, LocalDate fechaLimite);
 
 	// los dados de baja de esa unidad
 	public abstract List<Personal> findByUnidadIdUnidadAndUsuarioActivoFalseOrderByApellidoAsc(Long idUnidad);

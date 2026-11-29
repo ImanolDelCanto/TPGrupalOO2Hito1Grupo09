@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.unla.epicentrogourmet.dtos.AltaEmpleadoApiDTO;
 import com.unla.epicentrogourmet.dtos.AltaEmpleadoDTO;
 import com.unla.epicentrogourmet.dtos.EmpleadoDeStaffDTO;
 import com.unla.epicentrogourmet.dtos.ModificarEmpleadoDTO;
@@ -38,4 +39,14 @@ public interface IPersonalService {
 	// Para cuando perdio el mail del alta: la clave vieja no se puede
 	// recuperar de la base porque esta hasheada.
 	void reenviarCredenciales(String emailResponsable, long idPersonal);
+
+	// ---------- API REST ----------
+
+	// El staff activo de una unidad, filtrado por puesto y antiguedad minima.
+	// tipo en null trae los dos puestos; antiguedadMinima en null es 0.
+	List<EmpleadoDeStaffDTO> buscarParaApi(Long idUnidad, TipoPersonal tipo, Integer antiguedadMinima);
+
+	// El alta por la API: las mismas reglas que la web, pero la unidad viene
+	// en el pedido porque la API no tiene sesion.
+	EmpleadoDeStaffDTO altaPorApi(AltaEmpleadoApiDTO dto);
 }

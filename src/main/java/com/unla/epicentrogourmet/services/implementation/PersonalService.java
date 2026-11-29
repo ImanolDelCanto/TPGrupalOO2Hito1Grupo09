@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.unla.epicentrogourmet.components.PersonalFactory;
+import com.unla.epicentrogourmet.dtos.AltaEmpleadoApiDTO;
 import com.unla.epicentrogourmet.dtos.AltaEmpleadoDTO;
 import com.unla.epicentrogourmet.dtos.EmpleadoDeStaffDTO;
 import com.unla.epicentrogourmet.dtos.ModificarEmpleadoDTO;
@@ -115,8 +116,13 @@ public class PersonalService implements IPersonalService {
 	@Override
 	@Transactional
 	public Personal altaEmpleado(String emailResponsable, AltaEmpleadoDTO dto) {
-		UnidadDeVenta unidad = unidadDeResponsable(emailResponsable);
+		return altaEnUnidad(unidadDeResponsable(emailResponsable), dto);
+	}
 
+	// El alta en si, la misma para la web y para la API. Lo unico que cambia
+	// es de donde sale la unidad: en la web, de la sesion del responsable;
+	// en la API, del pedido.
+	private Personal altaEnUnidad(UnidadDeVenta unidad, AltaEmpleadoDTO dto) {
 		if (unidad.getFestival().estaFinalizado())
 			throw new IllegalArgumentException(
 					"El festival de tu unidad ya termino: no se pueden dar de alta empleados");
@@ -302,6 +308,40 @@ public class PersonalService implements IPersonalService {
 		enviarClave(usuario, cuerpoDelMail(empleado, unidad, claveEnClaro, "Te reenviamos el acceso a"));
 	}
 
+	// ---------- API REST ----------
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<EmpleadoDeStaffDTO> buscarParaApi(Long idUnidad, TipoPersonal tipo, Integer antiguedadMinima) {
+		UnidadDeVenta unidad = unidadPorId(idUnidad);
+		int anios = antiguedadMinima == null ? 0 : antiguedadMinima;
+		if (anios < 0)
+			throw new IllegalArgumentException("La antiguedad minima no puede ser negativa");
+
+		// "al menos N anios" es "ingreso, como tarde, hace N anios"
+		LocalDate fechaLimite = LocalDate.now().minusYears(anios);
+		Long id = unidad.getIdUnidad();
+
+		// el puesto lo filtra el repositorio de cada subclase, no un if recorriendo la lista.
+		if (tipo == TipoPersonal.COCINERO)
+			return armarFilas(cocineroRepository
+					.findByUnidadIdUnidadAndUsuarioActivoTrueAndFechaIngresoLessThanEqualOrderByApellidoAsc(id, fechaLimite));
+
+		if (tipo == TipoPersonal.CAJERO)
+			return armarFilas(cajeroRepository
+					.findByUnidadIdUnidadAndUsuarioActivoTrueAndFechaIngresoLessThanEqualOrderByApellidoAsc(id, fechaLimite));
+
+		return armarFilas(personalRepository
+				.findByUnidadIdUnidadAndUsuarioActivoTrueAndFechaIngresoLessThanEqualOrderByApellidoAsc(id, fechaLimite));
+	}
+
+	@Override
+	@Transactional
+	public EmpleadoDeStaffDTO altaPorApi(AltaEmpleadoApiDTO dto) {
+		UnidadDeVenta unidad = unidadPorId(dto.getIdUnidad());
+		return armarFila(altaEnUnidad(unidad, dto));
+	}
+
 	// ---------- ayudantes ----------
 
 	// Busca el empleado y ademas chequea que sea de la unidad del responsable.
@@ -429,6 +469,14 @@ public class PersonalService implements IPersonalService {
 		for (int i = 0; i < LARGO_CLAVE; i++)
 			clave.append(ALFABETO.charAt(azar.nextInt(ALFABETO.length())));
 		return clave.toString();
+	}
+
+	// la unidad que llega en un pedido de la API
+	private UnidadDeVenta unidadPorId(Long idUnidad) {
+		if (idUnidad == null)
+			throw new IllegalArgumentException("Falta el id de la unidad de venta");
+		return unidadDeVentaRepository.findById(idUnidad)
+				.orElseThrow(() -> new IllegalArgumentException("No existe la unidad de venta " + idUnidad));
 	}
 
 	private UnidadDeVenta unidadDeResponsable(String emailResponsable) {

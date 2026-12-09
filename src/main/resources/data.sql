@@ -26,7 +26,7 @@ DELETE FROM usuario;
 -- 2: esta ocurriendo ahora, dura 52 dias (el otro ejemplo del enunciado)
 INSERT INTO festival (id_festival, nombre, descripcion, imagen_url, temporada, fecha_inicio, fecha_fin) VALUES
  (1, 'Sabores de Verano',   'Festival de cocina de estacion con food trucks y puestos tematicos.', 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800', 'VERANO',    '2026-01-10', '2026-02-16'),
- (2, 'Epicentro Primavera', 'La edicion mas grande del ano: 50 dias de gastronomia al aire libre.', 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800', 'PRIMAVERA', '2026-10-01', '2026-11-21');
+ (2, 'Epicentro Primavera', 'La edicion mas grande del anio: 50 dias de gastronomia al aire libre.', 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800', 'PRIMAVERA', '2026-10-01', '2026-11-21');
 
 -- ---------- COSTOS (los valores del enunciado, por festival) ----------
 INSERT INTO costo (id_costo, tipo, valor, id_festival) VALUES

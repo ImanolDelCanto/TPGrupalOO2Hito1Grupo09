@@ -112,7 +112,25 @@ Abrí <http://localhost:8080>. En cada arranque, `data.sql` borra y vuelve a car
 Los permisos se controlan en tres lugares: `SecurityConfiguration` exige sesión iniciada, `@PreAuthorize` en cada controller exige el rol, y cada service verifica que el dato pertenezca al usuario logueado.
 
 ---
+## ApiRest
 
+API REST del Hito 3, en la rama `api-rest`. Es pública, igual que en el repositorio de referencia de la cátedra, y se prueba desde Swagger con la app levantada:
+
+- **Swagger UI:** <http://localhost:8080/swagger-ui/index.html>
+- **Especificación OpenAPI:** <http://localhost:8080/v3/api-docs>
+
+| Método | Endpoint | Qué hace | Integrante | PR |
+|---|---|---|---|---|
+| GET | `/api/v1/empleados` | Staff activo de una unidad. Filtra por `idUnidad` (obligatorio), `tipo` y `antiguedadMinima` | Imanol | [#34] |
+| POST | `/api/v1/empleados` | Alta de empleado con las reglas de la web: mayor de edad, DNI único y clave por mail | Imanol | [#34] |
+| GET | `/api/v1/unidades` | Unidades de un festival. Filtra por `idFestival` (obligatorio), `tipo` y `canonMaximo` | Erika | [#35] |
+| POST | `/api/v1/unidades` | Registro de una unidad con su responsable, con las reglas de la web | Erika | [#35] |
+
+Los POST responden **201** con lo que se creó. Si falla un dato o una regla, la API responde **400** con el motivo en JSON, por ejemplo `{"error": "Ya hay un empleado activo con el DNI 40111222"}`.
+
+La configuración de Swagger, la seguridad de la API y el manejo de errores en JSON son de Imanol: [#33], completado en [#34].
+
+---
 ## Casos de uso y pull requests
 
 ### Hito 2
@@ -150,6 +168,9 @@ Los permisos se controlan en tres lugares: `SecurityConfiguration` exige sesión
 | [#29] | Paginación de pedidos | Erika |
 | [#30] | Comprobante de cierre de caja en PDF *(caso de uso propio)* | Erika |
 | [#31] | Modificación de unidades de venta por el administrador *(caso de uso propio)* | Erika |
+[#33]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/33
+[#34]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/34
+[#35]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/35
 
 ### Casos de uso propios
 

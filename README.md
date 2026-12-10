@@ -168,9 +168,10 @@ La configuración de Swagger, la seguridad de la API y el manejo de errores en J
 | [#29] | Paginación de pedidos | Erika |
 | [#30] | Comprobante de cierre de caja en PDF *(caso de uso propio)* | Erika |
 | [#31] | Modificación de unidades de venta por el administrador *(caso de uso propio)* | Erika |
-[#33]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/33
-[#34]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/34
-[#35]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/35
+| [#33] | Swagger y seguridad de la api | Imanol |
+| [#34] | API REST de empleados  | Imanol | 
+| [#35] | API REST de unidades de venta | Erika |
+
 
 ### Casos de uso propios
 
@@ -250,3 +251,6 @@ src/main/resources/
 [#29]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/29
 [#30]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/30
 [#31]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/31
+[#33]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/33
+[#34]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/34
+[#35]: https://github.com/ImanolDelCanto/TPGrupalOO2Hito1Grupo09/pull/35
